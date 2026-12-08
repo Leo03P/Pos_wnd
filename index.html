@@ -341,7 +341,7 @@ function openCard(s){
 }
 function vCobrar(){
  const all=Object.values(sales).filter(s=>balOf(s)>0.005);
- const a=all.filter(s=>filt==="todos"||s.ch===filt).sort((x,y)=>x.t<y.t?-1:1);
+ const a=all.filter(s=>filt==="todos"||s.ch===filt).sort((x,y)=>new Date(y.t)-new Date(x.t));
  const sum=a.reduce((t,s)=>t+balOf(s),0),lt=a.filter(late).reduce((t,s)=>t+balOf(s),0);
  return `<div>${["todos",...Object.keys(CH)].map(k=>`<button class="chip ${filt===k?"on":""}" data-act="filt" data-v="${k}">${k==="todos"?"Todos":CH[k][0]}</button>`).join("")}</div>
  <div class="grid" style="margin-bottom:10px"><div class="card"><span class="mu">Por cobrar</span><b>${money(sum)}</b></div><div class="card"><span class="mu">Vencido</span><b style="color:var(--bad)">${money(lt)}</b></div><div class="card"><span class="mu">Recibos</span><b>${a.length}</b></div></div>
